@@ -378,9 +378,9 @@ Compose 项目页面用于按项目查看和维护服务。
 同时建议使用 `/vol1/1000/docker:/vol1/1000/docker:rw` 将 NAS 中的 Compose 项目根目录映射进容器。`rw` 可用于扫描项目、在线编辑 YAML 和重建项目；如果写成 `ro`，面板只能读取，无法编辑 YAML 文件，推荐使用 `rw`。
 :::
 
-![Compose 项目 / 项目列表](/assets/wiki/compose-projects-v4.png)
+![Compose 项目 / 项目列表](/assets/wiki/image-c101a31a.png)
 
-![Compose 项目 / 项目详情](/assets/wiki/compose-project-detail-v3.png)
+![Compose 项目 / 项目详情](/assets/wiki/image-35d97258.png)
 
 ### 定时重启
 
@@ -396,7 +396,7 @@ Compose 项目页面用于按项目查看和维护服务。
 
 不建议对数据库、认证、网关等关键服务随意开启定时重启。
 
-![定时重启 / 新建任务与容器选择](/assets/wiki/scheduled-restart-v3.png)
+![定时重启 / 新建任务与容器选择](/assets/wiki/image-b7d28a72.png)
 
 ### Docker 设置
 
