@@ -1,16 +1,17 @@
 import { defineConfig } from 'vitepress'
 
 const isGitHubPages = Boolean(process.env.GITHUB_ACTIONS)
+const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'docker-panel-wiki'
 
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Docker-Panel Wiki',
   description: '以 Docker 服务导航为核心的一体化导航与容器管理平台',
-  base: isGitHubPages ? '/docker-panel-wiki/' : '/',
+  base: isGitHubPages ? `/${repoName}/` : '/',
   cleanUrls: true,
   outDir: '../site',
   head: [
-    ['link', { rel: 'icon', href: isGitHubPages ? '/docker-panel-wiki/assets/favicon.png' : '/assets/favicon.png' }],
+    ['link', { rel: 'icon', href: isGitHubPages ? `/${repoName}/assets/favicon.png` : '/assets/favicon.png' }],
     ['meta', { name: 'theme-color', content: '#080b10' }],
     ['meta', { name: 'color-scheme', content: 'dark light' }]
   ],
@@ -87,5 +88,5 @@ export default defineConfig({
     theme: { light: 'github-light', dark: 'github-dark' },
     lineNumbers: true
   },
-  sitemap: { hostname: 'https://980513myb.github.io/docker-panel-wiki/' }
+  sitemap: { hostname: `https://980513myb.github.io/${repoName}/` }
 })
