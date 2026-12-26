@@ -402,17 +402,15 @@ Compose 项目页面用于按项目查看和维护服务。
 
 Docker 设置用于控制容器的更新检查、镜像自动升级与旧镜像清理。
 
+![Docker 设置 / 总览](/assets/wiki/image-3fd0a209.png)
+
 #### 更新检查跳过
 
 勾选后的容器不会参与“待更新”扫描，也不会自动进行镜像比较。适合不希望频繁检查或暂不升级的服务。
 
-![Docker 设置 / 更新检查跳过](/assets/wiki/update-check-skip-v2.png)
-
 #### 镜像自动升级
 
 可选择需要自动升级的容器。系统检测到新镜像后会自动创建升级任务，并按任务顺序执行；升级失败时会保留并恢复旧容器，避免服务直接中断。
-
-![Docker 设置 / 镜像自动升级](/assets/wiki/automatic-image-upgrade-v2.png)
 
 #### 容器自动恢复
 
@@ -421,8 +419,6 @@ Docker 设置用于控制容器的更新检查、镜像自动升级与旧镜像�
 选择列表会显示当前节点的全部容器，支持按名称或镜像搜索和全选。普通管理员登录时可查看全部容器；使用 B 密码进入安全模式后，安全中心已设置隐藏的容器不会显示在列表中。
 
 可按需开启异常停止与健康检查恢复、CPU 持续超限和内存持续超限，并设置 CPU/内存阈值、连续超限时间、最大尝试次数及失败冷却时间。系统只会对已选择的容器执行恢复；面板自身和手动停止的容器不会触发自动恢复。
-
-![Docker 设置 / 容器自动恢复](/assets/wiki/container-auto-recovery-v3.png)
 
 #### 旧镜像清理
 
@@ -449,7 +445,7 @@ Agent 用于把远程 VPS、NAS 或其他 Docker 服务器接入 Docker-Panel。
 
 节点支持添加、重命名、编辑地址预设、吊销连接和删除。添加节点时使用面板生成的接入信息完成注册，不需要把远程 Docker Socket 暴露到公网。
 
-![Agent 管理 / 多服务器节点总览](/assets/wiki/agent-nodes-v5.png)
+![Agent 管理 / 多服务器节点总览](/assets/wiki/image-38613853.png)
 
 **周期流量与三网质量**
 
@@ -472,7 +468,7 @@ Agent 用于把远程 VPS、NAS 或其他 Docker 服务器接入 Docker-Panel。
 
 点击节点卡片空白处或“详情”可展开节点详情，查看在线状态、运行时间、系统架构、Agent 版本、Docker 可用状态、内存与磁盘用量，以及实时和累计上传下载。详情页同时展示周期流量、三网延迟与丢包，以及最近 24 小时的 CPU、内存、磁盘和网络曲线，每 5 分钟一个记录点。底部节点栏可直接切换查看其他节点，点击右上角关闭按钮返回总览。
 
-![Agent 管理 / 节点详情、三网质量与最近 24 小时性能记录](/assets/wiki/agent-node-detail-v2.png)
+![Agent 管理 / 节点详情、三网质量与最近 24 小时性能记录](/assets/wiki/image-db88299f.png)
 
 ### SSH 终端
 
@@ -485,7 +481,7 @@ SSH 终端用于在 Docker-Panel 内集中管理主机 SSH 连接。无需离开
 - 终端区域支持命令交互；底部文件区域可在连接成功后浏览远程文件，便于在维护时同时处理命令和文件。
 - 侧栏会展示主机的 CPU、内存、存储、网络流量等概览信息，方便确认当前连接主机的基本状态。
 
-![SSH 终端 / 连接与文件管理](/assets/wiki/ssh-terminal-v2.png)
+![SSH 终端 / 连接与文件管理](/assets/wiki/image-dcbd261e.png)
 
 ### 挂载检查
 
@@ -506,7 +502,7 @@ SSH 终端用于在 Docker-Panel 内集中管理主机 SSH 连接。无需离开
 挂载检查只负责诊断，不会自动修改挂载或修复文件。非 Compose 容器没有可检查的 Compose YAML，不代表挂载异常。
 :::
 
-![挂载检查 / 面板挂载与 Compose YAML 路径诊断](/assets/wiki/mount-inspection-v1.png)
+![挂载检查 / 面板挂载与 Compose YAML 路径诊断](/assets/wiki/image-9636bf03.png)
 
 ### 图标库
 
@@ -522,7 +518,7 @@ SSH 终端用于在 Docker-Panel 内集中管理主机 SSH 连接。无需离开
 
 图标库适合集中维护常用服务图标，例如媒体服务、下载工具、NAS 工具、代理服务、监控服务和自建应用。
 
-![图标库 / 服务图标管理](/assets/wiki/icon-library-v3.png)
+![图标库 / 服务图标管理](/assets/wiki/image-4499df8c.png)
 
 ### 代理设置
 
@@ -547,7 +543,7 @@ SSH 终端用于在 Docker-Panel 内集中管理主机 SSH 连接。无需离开
 - “并行测试全部”可快速检查所有镜像源的当前连通性，建议先测试再保存。
 - 兜底拉取仅在 Docker 原生拉取失败时启用，不会替代宿主机 Docker 的正常拉取流程。
 
-![代理设置 / 更新检测、Telegram 与镜像源兜底拉取](/assets/wiki/proxy-settings-v4.png)
+![代理设置 / 更新检测、Telegram 与镜像源兜底拉取](/assets/wiki/image-cc978d48.png)
 
 ### 安全中心
 
