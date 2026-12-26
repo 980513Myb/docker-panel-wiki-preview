@@ -13,7 +13,12 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', href: isGitHubPages ? `/${repoName}/assets/favicon.png` : '/assets/favicon.png' }],
     ['meta', { name: 'theme-color', content: '#080b10' }],
-    ['meta', { name: 'color-scheme', content: 'dark light' }]
+    ['meta', { name: 'color-scheme', content: 'dark light' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:title', content: 'Docker-Panel Wiki' }],
+    ['meta', { property: 'og:description', content: '以 Docker 服务导航为核心的一体化导航与容器管理平台：安装教程、使用教程与版本日志。' }],
+    ['meta', { property: 'og:image', content: `https://980513myb.github.io/${repoName}/assets/wiki/og-image.jpg` }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
   ],
   themeConfig: {
     logo: '/assets/brand-logo.png',
