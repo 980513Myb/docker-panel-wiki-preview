@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 
-const show = ref(true)
+const show = ref(typeof sessionStorage === 'undefined' || !sessionStorage.getItem('dp-splash-seen'))
 const leaving = ref(false)
 
 function enter() {
+  try { sessionStorage.setItem('dp-splash-seen', '1') } catch {}
   leaving.value = true
   setTimeout(() => { show.value = false }, 650)
 }
 
 let raf = 0
 onMounted(() => {
+  if (!show.value) return
   document.body.style.overflow = 'hidden'
   const canvas = document.querySelector('.dp-splash-canvas') as HTMLCanvasElement | null
   if (!canvas) return
