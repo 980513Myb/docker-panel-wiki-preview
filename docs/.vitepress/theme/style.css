@@ -2237,3 +2237,12 @@ img.dp-splash-logo { object-fit: contain; background: rgba(255,255,255,.06); pad
 .dp-splash-skip:hover { background: rgba(37,99,235,.08); }
 img.dp-splash-logo { background: none; padding: 0; box-shadow: none; border-radius: 0; }
 .dp-splash-logo::after { display: none; }
+
+/* 开场动画放慢一倍 */
+.dp-splash-line, .dp-splash-title, .dp-splash-card, .dp-splash-brand, .dp-splash-enter { animation-duration: 2s; }
+.dp-splash-line { animation-delay: .5s; }
+.dp-splash-title { animation-delay: 2.3s; }
+.card-1 { animation-delay: 4.2s; } .card-2 { animation-delay: 4.9s; } .card-3 { animation-delay: 5.6s; } .card-4 { animation-delay: 6.3s; }
+.dp-splash-brand { animation-delay: 7.6s; }
+.dp-splash-enter { animation-delay: 8.6s; }
+.dp-splash { transition-duration: 1.3s; }
