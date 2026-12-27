@@ -80,7 +80,7 @@ function onLeave() {
         </div>
       </div>
       <div class="dp-splash-brand line-3">
-        <div class="dp-splash-logo">DP</div>
+        <img class="dp-splash-logo" src="/assets/brand-logo.png" alt="Docker-Panel" />
         <div class="dp-splash-name">Docker-Panel</div>
       </div>
       <button class="dp-splash-enter line-4" @click="enter">点击进入</button>

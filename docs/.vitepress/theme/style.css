@@ -2223,3 +2223,4 @@ button {
 @keyframes dp-enter-pulse { 0% { transform: scale(.96); opacity: .9; } 100% { transform: scale(1.14); opacity: 0; } }
 .dp-splash-logo { position: relative; }
 .dp-splash-logo::after { content: ''; position: absolute; inset: -9px; border-radius: 22px; border: 1.5px dashed rgba(147,197,253,.55); animation: dp-ring-spin 12s linear infinite; }
+img.dp-splash-logo { object-fit: contain; background: rgba(255,255,255,.06); padding: 6px; }
