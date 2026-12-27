@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 const show = ref(true)
 const leaving = ref(false)
@@ -9,9 +9,40 @@ function enter() {
   setTimeout(() => { show.value = false }, 650)
 }
 
+let raf = 0
 onMounted(() => {
   document.body.style.overflow = 'hidden'
+  const canvas = document.querySelector('.dp-splash-canvas') as HTMLCanvasElement | null
+  if (!canvas) return
+  const ctx = canvas.getContext('2d')!
+  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight }
+  resize(); addEventListener('resize', resize)
+  const pts = Array.from({ length: Math.min(90, innerWidth / 14) }, () => ({
+    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+    vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45,
+    r: Math.random() * 1.8 + .6
+  }))
+  const tick = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    for (const a of pts) {
+      a.x += a.vx; a.y += a.vy
+      if (a.x < 0 || a.x > canvas.width) a.vx *= -1
+      if (a.y < 0 || a.y > canvas.height) a.vy *= -1
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7)
+      ctx.fillStyle = 'rgba(165,200,255,.75)'; ctx.fill()
+      for (const b of pts) {
+        const dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy
+        if (d < 16900) {
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y)
+          ctx.strokeStyle = `rgba(120,160,255,${(1 - d / 16900) * .28})`; ctx.stroke()
+        }
+      }
+    }
+    raf = requestAnimationFrame(tick)
+  }
+  tick()
 })
+onUnmounted(() => cancelAnimationFrame(raf))
 
 function onLeave() {
   document.body.style.overflow = ''
@@ -24,6 +55,8 @@ function onLeave() {
     <div class="dp-splash-glow glow-b"></div>
     <div class="dp-splash-glow glow-c"></div>
     <div class="dp-splash-grid"></div>
+    <canvas class="dp-splash-canvas"></canvas>
+    <div class="dp-splash-ring"></div>
     <button class="dp-splash-skip" @click="enter">跳过</button>
     <div class="dp-splash-inner">
       <p class="dp-splash-line line-1">容器一多，地址记不住、面板乱成一团？</p>
