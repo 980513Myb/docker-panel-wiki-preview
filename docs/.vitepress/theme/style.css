@@ -2256,3 +2256,13 @@ img.dp-splash-logo { background: none; padding: 0; box-shadow: none; border-radi
 .card-1 { animation-delay: 2.4s; } .card-2 { animation-delay: 3.1s; } .card-3 { animation-delay: 3.8s; } .card-4 { animation-delay: 4.5s; }
 .dp-splash-brand { animation-delay: 5.6s; }
 .dp-splash-enter { animation-delay: 6.4s; }
+
+/* 使用教程分类大标题居中加大 */
+.dp-usage-page .vp-doc h3[id] {
+  text-align: center;
+  font-size: 28px;
+  line-height: 1.3;
+}
+.dp-usage-page .vp-doc h3[id] .header-anchor {
+  display: none;
+}
