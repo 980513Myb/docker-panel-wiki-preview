@@ -2275,3 +2275,11 @@ img.dp-splash-logo { background: none; padding: 0; box-shadow: none; border-radi
   padding-top: 0;
   margin-top: 28px;
 }
+
+/* MCP 板块分割线去除（属性选择器版） */
+.dp-usage-page .vp-doc h4[id="新建-mcp-配置"],
+.dp-usage-page .vp-doc h4[id="权限与安全"],
+.dp-usage-page .vp-doc h4[id="管理已接入服务"] {
+  border-top: none !important;
+  padding-top: 0 !important;
+}
